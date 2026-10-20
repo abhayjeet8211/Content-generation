@@ -167,7 +167,7 @@ Every generated fact, claim, or statistic is linked back to the source:
 ### 1. Clone & Install Dependencies
 ```bash
 git clone <repository-url>
-cd content-intelligence-platform
+cd omnicontent-ai
 npm install
 ```
 
@@ -223,6 +223,11 @@ SIMILARITY_LOW_THRESHOLD=0.40
 ```
 
 ### 3. Initialize the Database
+For local setup, first update the datasource provider from "postgresql" to "sqlite"  in the file public/prisma/schema.prisma.
+datasource db {
+  provider = "sqlite" 
+  url      = env("DATABASE_URL")
+}
 ```bash
 # Push schema migrations to database
 npx prisma db push --schema public/prisma/schema.prisma
